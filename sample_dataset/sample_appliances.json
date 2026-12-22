@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Geyser",
+    "watts": 2000,
+    "is_essential": false,
+    "room": "Utility"
+  },
+  {
+    "name": "AC",
+    "watts": 1500,
+    "is_essential": false,
+    "room": "Living room"
+  },
+  {
+    "name": "Iron",
+    "watts": 1000,
+    "is_essential": false,
+    "room": "Utility"
+  },
+  {
+    "name": "Washing machine",
+    "watts": 500,
+    "is_essential": false,
+    "room": "Utility"
+  },
+  {
+    "name": "Refrigerator",
+    "watts": 150,
+    "is_essential": true,
+    "room": "Kitchen"
+  },
+  {
+    "name": "TV",
+    "watts": 100,
+    "is_essential": false,
+    "room": "Living room"
+  },
+  {
+    "name": "Ceiling fans (3)",
+    "watts": 225,
+    "is_essential": false,
+    "room": "All rooms"
+  },
+  {
+    "name": "LED lights (6)",
+    "watts": 54,
+    "is_essential": false,
+    "room": "All rooms"
+  },
+  {
+    "name": "Router",
+    "watts": 10,
+    "is_essential": true,
+    "room": "Living room"
+  }
+]

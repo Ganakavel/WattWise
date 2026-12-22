@@ -1,0 +1,67 @@
+const TOKEN_KEY = 'wattwise_jwt';
+const API_BASE = (
+  ((import.meta as unknown as { env?: Record<string, string> }).env?.VITE_API_BASE_URL || '')
+).replace(/\/$/, '');
+
+export function getToken(): string | null {
+  return localStorage.getItem(TOKEN_KEY);
+}
+
+export function setToken(token: string | null): void {
+  if (token) {
+    localStorage.setItem(TOKEN_KEY, token);
+  } else {
+    localStorage.removeItem(TOKEN_KEY);
+  }
+}
+
+export async function apiFetch<T = unknown>(
+  path: string,
+  options: RequestInit = {}
+): Promise<T> {
+  const token = getToken();
+  const headers = new Headers(options.headers || {});
+  if (token) {
+    headers.set('Authorization', `Bearer ${token}`);
+  }
+  if (
+    options.body &&
+    !(options.body instanceof FormData) &&
+    !headers.has('Content-Type')
+  ) {
+    headers.set('Content-Type', 'application/json');
+  }
+
+  const targetUrl = path.startsWith('http') ? path : `${API_BASE}${path}`;
+  const res = await fetch(targetUrl, { ...options, headers });
+  if (res.status === 401) {
+    setToken(null);
+    if (!window.location.pathname.startsWith('/login')) {
+      window.location.href = '/login';
+    }
+    throw new Error('Session expired. Please log in again.');
+  }
+
+  if (!res.ok) {
+    let detail = `Request failed (${res.status})`;
+    try {
+      const errData = await res.json();
+      detail = errData.detail || errData.message || detail;
+    } catch {
+      // ignore json parse error
+    }
+    throw new Error(detail);
+  }
+  return (await res.json()) as T;
+}
+
+export function buildLiveWsUrl(): string {
+  const token = getToken() || '';
+  if (API_BASE.startsWith('http://') || API_BASE.startsWith('https://')) {
+    const parsed = new URL(API_BASE);
+    const wsProto = parsed.protocol === 'https:' ? 'wss:' : 'ws:';
+    return `${wsProto}//${parsed.host}/ws/live?token=${encodeURIComponent(token)}`;
+  }
+  const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  return `${proto}//${window.location.host}/ws/live?token=${encodeURIComponent(token)}`;
+}

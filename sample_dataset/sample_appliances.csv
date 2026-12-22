@@ -1,0 +1,10 @@
+name,watts,essential,room
+Geyser,2000,no,Utility
+AC,1500,no,Living room
+Iron,1000,no,Utility
+Washing machine,500,no,Utility
+Refrigerator,150,yes,Kitchen
+TV,100,no,Living room
+Ceiling fans (3),225,no,All rooms
+LED lights (6),54,no,All rooms
+Router,10,yes,Living room
