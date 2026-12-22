@@ -23,3 +23,12 @@ dist/
 
 # Vercel CLI
 .vercel/
+
+node_modules/
+.env
+.env.*
+dist/
+__pycache__/
+.pytest_cache/
+venv/
+.venv/
